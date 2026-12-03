@@ -1,0 +1,40 @@
+================================================================
+LAPORAN TRAINING GESTURE PERSNELING  -  2026-12-03 14:32
+================================================================
+Jumlah sampel : 1800    Dimensi fitur : 73
+  P (Parkir/Rem - kepalkan tangan): 300
+  D (Drive/Maju - telapak terbuka (5 jari)): 600
+  R (Mundur - dua jari (tanda V)): 600
+  T (Turbo - jempol ke atas): 300
+
+[1] Perbandingan algoritma (5-fold stratified cross validation)
+    SVM : akurasi 100.00% +/- 0.00%   (0.2 s)
+    RF  : akurasi 100.00% +/- 0.00%   (1.2 s)
+    MLP : akurasi  99.94% +/- 0.11%   (0.3 s)
+    KNN : akurasi 100.00% +/- 0.00%   (0.1 s)
+    -> Model dipilih: SVM
+
+[2] Evaluasi pada data uji (20% data, tidak dipakai training)
+    Akurasi uji: 100.00%
+              precision    recall  f1-score   support
+
+           P      1.000     1.000     1.000        60
+           D      1.000     1.000     1.000       120
+           R      1.000     1.000     1.000       120
+           T      1.000     1.000     1.000        60
+
+    accuracy                          1.000       360
+   macro avg      1.000     1.000     1.000       360
+weighted avg      1.000     1.000     1.000       360
+
+    Confusion matrix (baris = sebenarnya, kolom = prediksi):
+              P     D     R     T
+       P     60     0     0     0
+       D      0   120     0     0
+       R      0     0   120     0
+       T      0     0     0    60
+    Waktu inferensi: 0.61 ms/gesture  (real-time jika << 33 ms)
+
+[3] Baseline berbasis aturan hitung jari (tanpa ML) pada data uji yang sama
+    Akurasi aturan: 99.17%   (tidak dikenali: 3)
+    Akurasi ML    : 100.00%

@@ -1,0 +1,9 @@
+mediapipe>=0.10.14
+scikit-learn>=1.2
+joblib
+numpy
+pyserial
+matplotlib
+# OpenCV (opencv-contrib-python) otomatis terpasang bersama mediapipe.
+# Opsional, hanya untuk --kamera-rintangan (YOLO):
+# ultralytics
